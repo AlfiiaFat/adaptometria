@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Аурограмма — энергетическая карта вашего состояния</title>
+  <meta name="description" content="Аурограмма (адаптометрия) — мягкая практика самонаблюдения: наглядная энергетическая карта вашего состояния. Не медицинская диагностика." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%23f3eef8'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='11'%20fill='none'%20stroke='%237c6bd6'%20stroke-width='1.4'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='6'%20fill='none'%20stroke='%23e08fb0'%20stroke-width='1.2'/%3E%3C/svg%3E" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --bg:#f6f3fb; --bg2:#eee9f6; --card:#ffffff; --border:#e5dcf0;
+      --ink:#2d2740; --muted:#6b6480; --accent:#7c6bd6; --accent2:#e08fb0;
+      --radius:16px; --shadow:0 8px 40px rgba(90,70,150,.10);
+    }
+    html{scroll-behavior:smooth;}
+    body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);
+      background:linear-gradient(160deg,#f0eafb 0%,#f6f1f6 45%,#fbf3ee 100%);line-height:1.7;font-size:16px;}
+    a{color:inherit;text-decoration:none;}
+    img{display:block;max-width:100%;}
+    .wrap{max-width:920px;margin:0 auto;padding:0 5%;}
+    section{padding:70px 0;}
+    .label{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+    h1,h2,h3{line-height:1.2;}
+    h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:700;margin-bottom:18px;}
+    p{color:var(--muted);margin-bottom:14px;}
+    p strong{color:var(--ink);}
+
+    /* nav */
+    nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+      padding:16px 5%;background:rgba(246,243,251,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+    .logo{font-weight:700;font-size:1.15rem;color:var(--ink);}
+    .logo span{color:var(--accent);}
+    .nav-cta{font-size:.9rem;font-weight:600;color:#fff;background:var(--accent);padding:9px 18px;border-radius:100px;}
+
+    /* hero */
+    #hero{padding-top:80px;text-align:center;position:relative;overflow:hidden;}
+    #hero::before{content:'';position:absolute;inset:0;z-index:0;
+      background:radial-gradient(ellipse 50% 45% at 50% 30%,rgba(124,107,214,.16),transparent 70%),
+                 radial-gradient(ellipse 40% 40% at 70% 70%,rgba(224,143,176,.13),transparent 65%);}
+    .hero-in{position:relative;z-index:1;max-width:680px;margin:0 auto;}
+    h1{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:800;letter-spacing:-.02em;margin-bottom:16px;}
+    h1 span{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .hero-sub{font-size:1.2rem;color:var(--muted);margin-bottom:32px;}
+    .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:600;padding:14px 32px;border-radius:100px;
+      box-shadow:0 6px 24px rgba(124,107,214,.35);transition:transform .2s,box-shadow .2s;}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(124,107,214,.45);}
+    .aura-emoji{font-size:3.4rem;margin-bottom:20px;filter:drop-shadow(0 4px 16px rgba(124,107,214,.3));}
+
+    /* cards / steps */
+    .grid{display:grid;gap:20px;}
+    .grid-3{grid-template-columns:repeat(3,1fr);}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);}
+    .card h3{font-size:1.15rem;margin-bottom:10px;}
+    .card p{margin:0;font-size:.96rem;}
+    .step-num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;margin-bottom:14px;}
+
+    .section-alt{background:var(--bg2);border-radius:var(--radius);}
+    .center{text-align:center;max-width:640px;margin:0 auto;}
+
+    /* gallery placeholder */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px;}
+    .gallery .ph{aspect-ratio:4/5;border-radius:12px;border:1.5px dashed var(--border);
+      background:linear-gradient(160deg,#eae3f7,#f6eef2);display:flex;align-items:center;justify-content:center;
+      color:var(--muted);font-size:.85rem;text-align:center;padding:12px;}
+
+    /* about performer */
+    .performer{display:flex;gap:24px;align-items:center;flex-wrap:wrap;}
+    .performer .ava{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#e9e1f6,#f6e6ee);
+      border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--accent);}
+    .placeholder-note{color:var(--accent2);font-weight:600;}
+
+    /* contacts */
+    #contacts{text-align:center;}
+    .contact-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px;}
+    .contact-btns a{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:13px 26px;font-weight:600;
+      transition:border-color .2s,transform .2s;box-shadow:var(--shadow);}
+    .contact-btns a:hover{border-color:var(--accent);transform:translateY(-2px);}
+
+    footer{text-align:center;padding:40px 5%;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);}
+    .disclaimer{max-width:720px;margin:0 auto 14px;font-size:.82rem;color:var(--muted);
+      background:rgba(255,255,255,.6);border:1px solid var(--border);border-radius:12px;padding:16px 20px;}
+
+    @media(max-width:760px){
+      .grid-3{grid-template-columns:1fr;}
+      .gallery{grid-template-columns:repeat(2,1fr);}
+      section{padding:54px 0;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Ауро<span>грамма</span></div>
+  <a href="#contacts" class="nav-cta">Записаться</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-in">
+    <div class="aura-emoji">🔮</div>
+    <h1>Загляни в своё <span>состояние</span></h1>
+    <p class="hero-sub">Аурограмма — мягкая практика самонаблюдения: наглядная энергетическая карта того, что происходит внутри вас прямо сейчас.</p>
+    <a href="#contacts" class="btn">Записаться на сеанс</a>
+  </div>
+</section>
+
+<!-- ЧТО ЭТО -->
+<section class="wrap">
+  <div class="center">
+    <div class="label">Что это</div>
+    <h2>Не диагноз, а зеркало</h2>
+    <p>Аурограмма (адаптометрия) показывает ваше состояние в наглядном виде — как «карту» энергетического поля и центров. Это не про болезни и не про приговоры, а про <strong>мягкий взгляд на себя</strong>: где сейчас есть напряжение, где ресурс, куда хочется движения.</p>
+    <p>Многие уходят с сеанса с ощущением, что <strong>увидели себя со стороны</strong> — и стало понятнее, что для них важно.</p>
+  </div>
+</section>
+
+<!-- КАК ПРОХОДИТ -->
+<section class="wrap">
+  <div class="center" style="margin-bottom:36px;">
+    <div class="label">Как проходит сеанс</div>
+    <h2>Спокойно и наглядно, 20–40 минут</h2>
+  </div>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="step-num">1</div>
+      <h3>Замер</h3>
+      <p>Специалист мягко считывает точки на кистях рук — без боли и вмешательства.</p>
+    </div>
+    <div class="card">
+      <div class="step-num">2</div>
+      <h3>Картина</h3>
+      <p>На экране появляется ваша энергетическая карта: силуэт в «поле», центры, зоны напряжения.</p>
+    </div>
+    <div class="card">
+      <div class="step-num">3</div>
+      <h3>Разбор</h3>
+      <p>Вместе смотрим, что видно, и мягко обсуждаем — что для вас про это, куда хочется внимания.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ДЛЯ ЧЕГО -->
+<section class="wrap">
+  <div class="section-alt" style="padding:44px 8%;">
+    <div class="center">
+      <div class="label">Зачем приходят</div>
+      <h2>Понять себя чуть яснее</h2>
+      <p>Увидеть своё состояние наглядно · заметить, где уходят силы · нащупать точку опоры · сверить внутреннее ощущение с «картинкой» · просто побыть с собой внимательно.</p>
+      <p style="margin:0;"><strong>Это про самонаблюдение и заботу о себе</strong>, а не про медицину.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ГАЛЕРЕЯ (заглушки — сюда добавим реальные аурограммы) -->
+<section class="wrap">
+  <div class="center">
+    <div class="label">Как выглядит результат</div>
+    <h2>Ваша энергетическая карта</h2>
+    <p>Примеры аурограмм — наглядные образы состояния.</p>
+  </div>
+  <div class="gallery">
+    <div class="ph">фото аурограммы<br/>(добавим)</div>
+    <div class="ph">фото аурограммы<br/>(добавим)</div>
+    <div class="ph">фото аурограммы<br/>(добавим)</div>
+  </div>
+</section>
+
+<!-- КТО ПРОВОДИТ -->
+<section class="wrap">
+  <div class="card">
+    <div class="label">Кто проводит</div>
+    <div class="performer">
+      <div class="ava">✦</div>
+      <div>
+        <h3 style="margin-bottom:8px;">[ Имя специалиста ]</h3>
+        <p style="margin:0;"><span class="placeholder-note">[ здесь — пара слов о специалисте, опыт, подход. Заполним вместе. ]</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section class="wrap" id="contacts">
+  <div class="center">
+    <div class="label">Записаться</div>
+    <h2>Приходите на сеанс</h2>
+    <p><span class="placeholder-note">[ формат: очно (город) / онлайн · длительность · стоимость — заполним ]</span></p>
+    <div class="contact-btns">
+      <a href="#">[ Telegram ]</a>
+      <a href="#">[ Почта / телефон ]</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="disclaimer">
+    Аурограмма (адаптометрия) — практика самонаблюдения и работы с состоянием. Это <strong>не медицинская услуга и не диагностика</strong>, результаты не являются медицинским заключением и не заменяют консультацию врача. При проблемах со здоровьем обращайтесь к специалисту.
+  </div>
+  <p>© 2026 · Аурограмма</p>
+</footer>
+
+</body>
+</html>
